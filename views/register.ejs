@@ -1,0 +1,63 @@
+<%- include("partials/header") %>
+
+<div id="main">
+  <article id="register-box" class="active">
+    <h2 class="major">Regisztráció</h2>
+
+    <% if (typeof message !== "undefined" && message) { %>
+      <p class="message"><%= message %></p>
+    <% } %>
+
+    <form method="POST" action="/register">
+      <div class="fields">
+        <div class="field">
+          <label for="username">Felhasználónév</label>
+          <input type="text" name="username" id="username" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Jelszó</label>
+          <input type="password" name="password" id="password" required autocomplete="new-password" />
+        </div>
+      </div>
+      <ul class="actions">
+        <li><button type="submit" class="primary">Regisztráció</button></li>
+        <li><a href="/login" class="button">Login</a></li>
+        <li><a href="/" class="button">Főoldal</a></li>
+      </ul>
+    </form>
+  </article>
+</div>
+
+<style>
+  #header, #footer {
+    display: none !important;
+  }
+  body.is-preload #main,
+  body #main,
+  #main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: 34rem !important;
+    margin: 3rem auto !important;
+    padding: 0 1.5rem !important;
+  }
+  #main article {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.remove("is-preload");
+    document.body.classList.add("is-article-visible");
+  });
+</script>
+
+<%- include("partials/footer") %>
