@@ -1,0 +1,159 @@
+<!DOCTYPE HTML>
+<html lang="hu">
+<head>
+    <title>Notebook kezelése</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/crud.css" />
+</head>
+
+<body>
+    <div id="bg"></div>
+
+    <div class="crud-container form-container">
+
+        <div class="top-nav">
+            <a href="/" class="button small">Főoldal</a>
+            <a href="/adatbazis" class="button small">Adatbázis</a>
+            <a href="/kapcsolat" class="button small">Kapcsolat</a>
+            <a href="/diagram" class="button small">Diagram</a>
+            <a href="/uzenetek" class="button small">Üzenetek</a>
+            <a href="/crud" class="button small primary">CRUD</a>
+            <a href="/logout" class="button small">Kilépés (<%= user.username %>)</a>
+        </div>
+
+        <h1 class="major">
+            <%= szerkesztes? "Notebook szerkesztése" : "Új notebook hozzáadása" %>
+        </h1>
+
+        <form method="POST" action="<%= szerkesztes ? '/crud/' + gep._id + '/szerkesztes' : '/crud/uj' %>">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="gyarto">Gyártó</label>
+                    <select id="gyarto" name="gyarto" required>
+                        <option value="">Válassz gyártót!</option>
+                        <% valasztok.gyartok.forEach(v => { %>
+                            <option value="<%= v %>"
+                                <%= gep.gyarto === v ? 'selected' : '' %>>
+                                <%= v %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="tipus">Típus</label>
+                    <input type="text" id="tipus" name="tipus" value="<%= gep.tipus ?? '' %>" required>
+                </div>
+
+                <div>
+                    <label for="kijelzo">Kijelző</label>
+                    <select id="kijelzo" name="kijelzo" required>
+                        <option value="">Válassz kijelzőméretet!</option>
+                        <% valasztok.kijelzok.sort((a,b) => a-b).forEach(v => { %>
+                            <option value="<%= v %>"
+                                <%= gep.kijelzo === v ? 'selected' : '' %>>
+                                <%= v %>"
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="memoria">Memória</label>
+                    <select id="memoria" name="memoria" required>
+                        <option value="">Válassz memóriát!</option>
+                        <% valasztok.memoriak.sort((a,b) => a-b).forEach(v => { %>
+                            <option value="<%= v %>"
+                                <%= gep.memoria === v ? 'selected' : '' %>>
+                                <%= v %> MiB
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="merevlemez">Merevlemez</label>
+                    <select id="merevlemez" name="merevlemez" required>
+                        <option value="">Válassz merevlemezt!</option>
+                        <% valasztok.merevlemezek.sort((a,b) => a-b).forEach(v => { %>
+                            <option value="<%= v %>"
+                                <%= gep.merevlemez === v ? 'selected' : '' %>>
+                                <%= v %> GB
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="videovezerlo">Videovezérlő</label>
+                    <select id="videovezerlo" name="videovezerlo" required>
+                        <option value="">Válassz videovezérlőt!</option>
+                        <% valasztok.videovezerlok.forEach(v => { %>
+                            <option value="<%= v %>"
+                                <%= gep.videovezerlo === v ? 'selected' : '' %>>
+                                <%= v %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="processzorid">Processzor</label>
+                    <select id="processzorid" name="processzorid" required>
+                        <option value="">Válassz processzort!</option>
+                        <% processzorok.forEach(p => { %>
+                            <option value="<%= p.id %>"
+                                <%= gep.processzorid === p.id ? 'selected' : '' %>>
+                                <%= p.gyarto %> <%= p.tipus %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="oprendszerid">Operációs rendszer</label>
+                    <select id="oprendszerid" name="oprendszerid" required>
+                        <option value="">Válassz operációs rendszert!</option>
+                        <% oprendszerek.forEach(o => { %>
+                            <option value="<%= o.id %>"
+                                <%= gep.oprendszerid === o.id ? 'selected' : '' %>>
+                                <%= o.nev %>
+                            </option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ar">Ár (Ft)</label>
+                    <input type="number" id="ar" name="ar"
+                           min="0"
+                           value="<%= gep.ar ?? '' %>" required>
+                </div>
+
+                <div>
+                    <label for="db">Raktárkészlet (db)</label>
+                    <input type="number" id="db" name="db"
+                           min="0"
+                           value="<%= gep.db ?? 0 %>" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary">
+                    <%= szerkesztes? "Módosítás mentése" : "Hozzáadás" %>
+                </button>
+                <a href="/crud" class="button">Mégse</a>
+            </div>
+
+        </form>
+
+    </div>
+</body>
+</html>

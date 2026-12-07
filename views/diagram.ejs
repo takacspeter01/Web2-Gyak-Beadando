@@ -1,0 +1,55 @@
+<!DOCTYPE HTML>
+<html lang="hu">
+<head>
+    <title>Diagram – Notebook Portál</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/diagram.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div id="bg"></div>
+
+    <div class="diagram-container">
+
+        <div class="top-nav">
+            <a href="/" class="button small">Főoldal</a>
+            <a href="/adatbazis" class="button small">Adatbázis</a>
+            <a href="/diagram" class="button small primary">Diagram</a>
+            <% if (user) { %>
+        <a href="/uzenetek" class="button small">Üzenetek</a>
+        <% if (user.role === "admin") { %>
+            <a href="/crud" class="button small">CRUD</a>
+        <% } %>
+        <a href="/logout" class="button small">Kilépés (<%= user.username %>)</a>
+        <% } else { %>
+        <a href="/login" class="button small">Bejelentkezés</a>
+        <a href="/register" class="button small">Regisztráció</a>
+        <% } %>
+        </div>
+
+        <h1 class="major">Diagram</h1>
+
+        <h2>Notebookmodellek száma gyártónként</h2>
+
+        <p>A diagram az adatbázisban található notebookmodellek gyártónkénti megoszlását mutatja be.</p>
+
+        <div class="chart-container">
+            <canvas id="notebookChart"
+                data-labels="<%= JSON.stringify(labels) %>"
+                data-adatok="<%= JSON.stringify(adatok) %>">
+            </canvas>
+        </div>
+
+        <footer>
+            Készítette: Takács Péter - OE09T3 és Csizik Dávid - IVHVX8 &bull; Design: <a href="https://html5up.net">HTML5 UP</a>
+        </footer>
+
+    </div>
+    <script src="/assets/js/diagram.js"></script>
+</body>
+</html>

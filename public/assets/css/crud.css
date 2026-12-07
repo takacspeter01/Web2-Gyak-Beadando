@@ -1,0 +1,115 @@
+body {
+    display: block !important;
+    overflow-y: auto !important;
+    padding: 2.5rem 1.5rem !important;
+}
+
+.crud-container {
+    max-width: 90rem;
+    margin: 0 auto;
+    background: rgba(27, 31, 34, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.crud-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+table th,
+table td {
+    vertical-align: middle;
+}
+
+.crud-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.crud-actions form {
+    margin: 0;
+}
+
+.delete-button {
+    color: #ff7777 !important;
+}
+
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+}
+
+@media screen and (max-width: 736px) {
+    .crud-container {
+        padding: 1rem;
+    }
+
+    .crud-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.form-container {
+    max-width: 85rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.form-grid label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+}
+
+.form-grid select option {
+    background-color: #1b1f22;
+    color: #ffffff;
+}
+
+.form-grid input[type="number"] {
+    background: transparent;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    color: #ffffff;
+    height: 2.75rem;
+    padding: 0 1rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}

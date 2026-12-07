@@ -1,0 +1,100 @@
+<!DOCTYPE HTML>
+<html lang="hu">
+<head>
+    <title>CRUD – Notebook Portál</title>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/crud.css" />
+</head>
+
+<body>
+    <div id="bg"></div>
+
+    <div class="crud-container">
+
+        <div class="top-nav">
+            <a href="/" class="button small">Főoldal</a>
+            <a href="/adatbazis" class="button small">Adatbázis</a>
+            <a href="/kapcsolat" class="button small">Kapcsolat</a>
+            <a href="/diagram" class="button small">Diagram</a>
+            <% if (user) { %>
+            <a href="/uzenetek" class="button small">Üzenetek</a>
+            <% if (user.role === "admin")
+            { %><a href="/crud" class="button small primary">CRUD</a><% } %>
+            <a href="/logout" class="button small">Kilépés (<%= user.username %>)</a>
+            <% } else { %>
+            <a href="/login" class="button small">Bejelentkezés</a>
+            <a href="/register" class="button small">Regisztráció</a>
+            <% } %>
+        </div>
+
+        <h1 class="major">CRUD</h1>
+        <h2>Notebookok kezelése</h2>
+
+        <% if (message) { %>
+        <p><%= message %></p>
+        <% } %>
+
+        <div class="crud-toolbar">
+        <p>Összesen <strong><%= gepek.length %></strong>notebookmodell található az adatbázisban.</p>
+        <a href="/crud/uj" class="button primary">+ Új notebook</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Gyártó</th>
+                        <th>Típus</th>
+                        <th>Kijelző</th>
+                        <th>RAM (MiB)</th>
+                        <th>HDD (GB)</th>
+                        <th>Videovezérlő</th>
+                        <th>Processzor</th>
+                        <th>Operációs rendszer</th>
+                        <th>Ár (Ft)</th>
+                        <th>Raktár</th>
+                        <th>Műveletek</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% gepek.forEach(g => { %>
+                        <tr>
+                            <td><%= g.gyarto %></td>
+                            <td><%= g.tipus %></td>
+                            <td><%= g.kijelzo %>"</td>
+                            <td><%= g.memoria %></td>
+                            <td><%= g.merevlemez %></td>
+                            <td><%= g.videovezerlo %></td>
+                            <td><%= g.processzorNev %></td>
+                            <td><%= g.oprendszerNev %></td>
+                            <td>
+                                <%= g.ar.toLocaleString("hu-HU") %>
+                            </td>
+                            <td><%= g.db %> db</td>
+                            <td>
+                                <div class="crud-actions">
+                                    <a href="/crud/<%= g._id %>/szerkesztes"class="button small">Szerkesztés</a>
+                                    <form action="/crud/<%= g._id %>/torles"method="POST"class="delete-form">
+                                        <button type="submit"class="button small delete-button">Törlés</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            Készítette: Takács Péter - OE09T3 és Csizik Dávid - IVHVX8 &bull; Design: <a href="https://html5up.net">HTML5 UP</a>
+        </footer>
+
+    </div>
+    <script src="/assets/js/crud.js"></script>
+</body>
+</html>
