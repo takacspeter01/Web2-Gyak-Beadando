@@ -2,6 +2,7 @@ const User = require("../models/User");
 const Gep = require("../models/Gep");
 const Oprendszer = require("../models/Oprendszer");
 const Processzor = require("../models/Processzor");
+const Message = require("../models/Message");
 const bcrypt = require("bcrypt");
 
 exports.homeIndex = (req, res) => { res.render("home"); };
@@ -81,10 +82,48 @@ exports.kapcsolatGet = (req, res) => {
     res.render("kapcsolat");
 };
 
-exports.kapcsolatPost = (req, res) => {
-    const { name, email, subject, message } = req.body;
-    console.log("Új kapcsolat üzenet:", { name, email, subject, message });
+exports.kapcsolatPost = async (req, res) => {
+    try {
+        const { name, email, subject, message } = req.body;
+        await Message.create({ name, email, subject, message });
+        req.session.message = "Köszönjük az üzenetet! Sikeresen elküldtük.";
+        res.redirect("/kapcsolat");
+    } catch (err) {
+        console.error("Üzenet mentési hiba:", err);
+        req.session.message = "Hiba történt az üzenet küldése közben.";
+        res.redirect("/kapcsolat");
+    }
+};
 
-    req.session.message = "Köszönjük az üzenetet! Sikeresen elküldtük.";
-    res.redirect("/kapcsolat");
+exports.uzenetekIndex = async (req, res) => {
+    try {
+        const uzenetek = await Message.find().sort({ createdAt: -1 }).lean();
+        res.render("uzenetek", { uzenetek });
+    } catch (err) {
+        console.error("Üzenetek betöltési hiba:", err);
+        res.redirect("/");
+    }
+};
+
+exports.uzenetTorles = async (req, res) => {
+    try {
+        await Message.findByIdAndDelete(req.params.id);
+        req.session.message = "Az üzenet törölve lett.";
+        res.redirect("/uzenetek");
+    } catch (err) {
+        console.error("Üzenet törlési hiba:", err);
+        res.redirect("/uzenetek");
+    }
+};
+
+exports.uzenetTorles = async (req, res) => {
+    try {
+        await Message.findByIdAndDelete(req.params.id);
+        req.session.message = "Az üzenet törölve lett.";
+        res.redirect("/uzenetek");
+    } catch (err) {
+        console.error("Üzenet törlési hiba:", err);
+        req.session.message = "Hiba történt az üzenet törlése közben.";
+        res.redirect("/uzenetek");
+    }
 };

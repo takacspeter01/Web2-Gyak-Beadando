@@ -45,10 +45,6 @@
       <a href="/" class="button small">Főoldal</a>
       <a href="/adatbazis" class="button small primary">Adatbázis</a>
       <% if (typeof user !== "undefined" && user) { %>
-        <a href="/user" class="button small">Felhasználó (<%= user.username %>)</a>
-        <% if (user.role === "admin") { %>
-          <a href="/admin" class="button small">Admin</a>
-        <% } %>
         <a href="/logout" class="button small">Kilépés</a>
       <% } else { %>
         <a href="/login" class="button small">Bejelentkezés</a>
@@ -56,7 +52,7 @@
       <% } %>
     </div>
 
-    <h1 class="major">ReNew Kft. – Hardver adatbázis</h1>
+    <h1 class="major">Adatbázis</h1>
     <p>
       Összesen <strong><%= gepek.length %></strong> gép,
       <strong><%= processzorok.length %></strong> processzor és

@@ -30,7 +30,6 @@
       </div>
       <ul class="actions">
         <li><button type="submit" class="primary">Üzenet küldése</button></li>
-        <li><a href="/adatbazis" class="button">Adatbázis</a></li>
         <li><a href="/" class="button">Főoldal</a></li>
       </ul>
     </form>
@@ -38,9 +37,7 @@
 </div>
 
 <style>
-  #header, #footer {
-    display: none !important;
-  }
+  
   body.is-preload #main,
   body #main,
   #main {
@@ -63,9 +60,9 @@
 </style>
 
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("load", () => {
     document.body.classList.remove("is-preload");
-    document.body.classList.add("is-article-visible");
+    document.body.classList.remove("is-article-visible");
   });
 </script>
 

@@ -22,5 +22,7 @@ router.get("/user", isLoggedIn, controller.userIndex);
 router.get("/admin", isAdmin, controller.adminIndex);
 router.get("/kapcsolat", controller.kapcsolatGet);
 router.post("/kapcsolat", controller.kapcsolatPost);
+router.get("/uzenetek", isAdmin, controller.uzenetekIndex);
+router.post("/uzenetek/:id/torles", isAdmin, controller.uzenetTorles);
 
 module.exports = router;

@@ -1,0 +1,113 @@
+<%- include("partials/header") %>
+
+<div id="main">
+  <article id="uzenetek-box" class="active">
+    <h2 class="major">Beérkezett üzenetek</h2>
+    <p>A kapcsolat űrlapon beküldött üzenetek listája.</p>
+
+    <% if (typeof message !== "undefined" && message) { %>
+      <p class="message"><%= message %></p>
+    <% } %>
+
+    <% if (typeof uzenetek !== "undefined" && uzenetek.length > 0) { %>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Feladó</th>
+              <th>E-mail</th>
+              <th>Tárgy</th>
+              <th>Üzenet</th>
+              <th>Dátum</th>
+              <th>Művelet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% uzenetek.forEach((u) => { %>
+              <tr>
+                <td><%= u.name || u.nev || "-" %></td>
+                <td><%= u.email || "-" %></td>
+                <td><%= u.subject || u.targy || "-" %></td>
+                <td><%= u.message || u.uzenet || "-" %></td>
+                <td>
+                  <%= u.createdAt ? new Date(u.createdAt).toLocaleString("hu-HU") : "-" %>
+                </td>
+                <td>
+                  <form method="post" action="/uzenetek/<%= u._id %>/torles" style="margin: 0;">
+                    <button type="submit" class="button small">Törlés</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <p>Még nincs beérkezett üzenet az adatbázisban.</p>
+    <% } %>
+
+    <ul class="actions" style="margin-top: 1.5rem;">
+      <li><a href="/kapcsolat" class="button primary">Új üzenet</a></li>
+      <li><a href="/" class="button">Főoldal</a></li>
+    </ul>
+  </article>
+</div>
+
+<style>
+  body.is-preload #main,
+  body #main,
+  #main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: 64rem !important;
+    margin: 3rem auto !important;
+    padding: 0 1.5rem !important;
+  }
+
+  #main article {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+
+  #header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 2.5rem auto 1rem auto !important;
+  max-width: 64rem !important;
+}
+
+#header > *,
+#header nav,
+#header nav ul,
+#header nav ul li,
+#header nav ul li a {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+</style>
+
+<script>
+  window.addEventListener("load", () => {
+    document.body.classList.remove("is-preload");
+    document.body.classList.remove("is-article-visible");
+  });
+</script>
+
+<%- include("partials/footer") %>
