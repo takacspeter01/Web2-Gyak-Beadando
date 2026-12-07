@@ -76,3 +76,15 @@ exports.adatbazisIndex = async (req, res) => {
         res.status(500).send("Szerverhiba az adatok betöltésekor.");
     }
 };
+
+exports.kapcsolatGet = (req, res) => {
+    res.render("kapcsolat");
+};
+
+exports.kapcsolatPost = (req, res) => {
+    const { name, email, subject, message } = req.body;
+    console.log("Új kapcsolat üzenet:", { name, email, subject, message });
+
+    req.session.message = "Köszönjük az üzenetet! Sikeresen elküldtük.";
+    res.redirect("/kapcsolat");
+};

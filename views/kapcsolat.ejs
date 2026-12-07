@@ -1,0 +1,72 @@
+<%- include("partials/header") %>
+
+<div id="main">
+  <article id="kapcsolat-box" class="active">
+    <h2 class="major">Kapcsolat</h2>
+    <p>Kérdésed, észrevételed vagy hibajelzésed van a hardver adatbázissal kapcsolatban? Írj üzenetet az alábbi űrlapon!</p>
+
+    <% if (typeof message !== "undefined" && message) { %>
+      <p class="message"><%= message %></p>
+    <% } %>
+
+    <form method="post" action="/kapcsolat">
+      <div class="fields">
+        <div class="field half">
+          <label for="name">Név</label>
+          <input type="text" name="name" id="name" value="<%= typeof user !== 'undefined' && user ? user.username : '' %>" required />
+        </div>
+        <div class="field half">
+          <label for="email">E-mail cím</label>
+          <input type="email" name="email" id="email" required />
+        </div>
+        <div class="field">
+          <label for="subject">Tárgy</label>
+          <input type="text" name="subject" id="subject" required />
+        </div>
+        <div class="field">
+          <label for="message">Üzenet</label>
+          <textarea name="message" id="message" rows="5" required></textarea>
+        </div>
+      </div>
+      <ul class="actions">
+        <li><button type="submit" class="primary">Üzenet küldése</button></li>
+        <li><a href="/adatbazis" class="button">Adatbázis</a></li>
+        <li><a href="/" class="button">Főoldal</a></li>
+      </ul>
+    </form>
+  </article>
+</div>
+
+<style>
+  #header, #footer {
+    display: none !important;
+  }
+  body.is-preload #main,
+  body #main,
+  #main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    width: 100% !important;
+    max-width: 42rem !important;
+    margin: 3rem auto !important;
+    padding: 0 1.5rem !important;
+  }
+  #main article {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.remove("is-preload");
+    document.body.classList.add("is-article-visible");
+  });
+</script>
+
+<%- include("partials/footer") %>
